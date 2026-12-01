@@ -1,0 +1,40 @@
+<div class="dash">
+  <section>
+    <h3>Hello, {{ us.currentUser?.name }}!</h3>
+    @switch (us.getRole()) {
+      @case ('USER') { <small class="success">Welcome back, let's decorate your home.</small> }
+      @default { <small>Access denied.</small> }
+    }
+
+    <div class="hero">
+      <div>
+        <h1>New Arrival,<br>change your home</h1>
+        <p>Beautiful decor for every corner of your space.</p>
+        <button class="white">Shop now</button>
+      </div>
+      <div class="hero-emoji">🪴🕯️🏺</div>
+    </div>
+
+    <h3>New Trend Style</h3>
+    <app-product-list></app-product-list>
+  </section>
+
+  <aside class="rightpanel">
+    <h4>Cart <a routerLink="/cart" class="viewall">View all</a></h4>
+    @for (i of cart.items; track i.product.id) {
+      <div class="citem">
+        <div class="cimg">{{ i.product.image || '🛍️' }}</div>
+        <div class="cinfo">
+          <b>{{ i.product.name }}</b><br>
+          <span class="price">{{ i.product.price | currency:'INR' }}</span> × {{ i.qty }}
+        </div>
+        <button class="x" (click)="cart.remove(i.product.id)">✕</button>
+      </div>
+    } @empty {
+      <p>Your cart is empty.</p>
+    }
+    <hr>
+    <div class="total"><span>Total</span><b>{{ cart.total | currency:'INR' }}</b></div>
+    <button class="pay">Pay Now</button>
+  </aside>
+</div>

@@ -1,0 +1,26 @@
+<<input [(ngModel)]="searchText" placeholder="Search products by name..." />
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    @for (p of filtered; track p.id) {
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category | categoryUpper }}</td>
+        <td>{{ p.price | currency:'INR' }}</td>
+        <td>
+          @if (us.getRole() === 'ADMIN') {
+            <button class="warn" [routerLink]="['/admin/product/edit', p.id]">Edit</button>
+            <button class="danger" (click)="delete(p.id)">Delete</button>
+          } @else {
+            <button (click)="addToCart(p)">Add to Cart</button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="4">No products found.</td></tr>
+    }
+  </tbody>
+</table>

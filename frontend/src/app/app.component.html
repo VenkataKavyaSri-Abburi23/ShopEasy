@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <span class="brand">🛒 ShopEasy</span>
+  <a routerLink="/home" routerLinkActive="active">Home</a>
+
+  @if (!us.isLoggedIn()) {
+    <a routerLink="/register" routerLinkActive="active">Register</a>
+    <a routerLink="/login" routerLinkActive="active">Login</a>
+  } @else {
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    @if (us.getRole() === 'ADMIN') {
+      <a routerLink="/admin" routerLinkActive="active">Admin Dashboard</a>
+    } @else {
+      <a routerLink="/user" routerLinkActive="active">My Dashboard</a>
+      <a routerLink="/cart" routerLinkActive="active">Cart ({{ cart.count }})</a>
+    }
+    <span class="spacer"></span>
+    <span>Hi, {{ us.currentUser?.name }}</span>
+    <button (click)="us.logout()">Logout</button>
+  }
+</nav>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

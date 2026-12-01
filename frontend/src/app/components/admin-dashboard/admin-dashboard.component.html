@@ -1,0 +1,17 @@
+<h2>Admin Dashboard</h2>
+@switch (us.getRole()) {
+  @case ('ADMIN') { <p class="success">Welcome, Admin {{ us.currentUser?.name }}. You have full control.</p> }
+  @default { <p>Access denied.</p> }
+}
+
+<div class="stats">
+  <div class="card">Total Products<br><b>{{ totalProducts }}</b></div>
+  <div class="card">Registered Users<br><b>{{ totalUsers }}</b></div>
+</div>
+
+<div class="card">
+  <h3>Product Management</h3>
+  <button routerLink="/admin/product/new">+ Add New Product</button>
+  <br><br>
+  <app-product-list (changed)="loadStats()"></app-product-list>
+</div>

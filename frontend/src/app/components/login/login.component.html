@@ -1,0 +1,11 @@
+<div class="card form-box">
+  <h2>Login</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>Email</label>
+    <input formControlName="email" type="email" />
+    <label>Password</label>
+    <input formControlName="password" type="password" />
+    <button type="submit">Login</button>
+    @if (error) { <p class="error">{{ error }}</p> }
+  </form>
+</div>

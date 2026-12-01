@@ -1,0 +1,11 @@
+<div class="card form-box">
+  <h2>{{ id ? 'Update' : 'Add' }} Product</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>Name</label><input formControlName="name" />
+    <label>Description</label><input formControlName="description" />
+    <label>Category</label><input formControlName="category" />
+    <label>Price</label><input type="number" formControlName="price" />
+    <label>Quantity</label><input type="number" formControlName="quantity" />
+    <button type="submit">{{ id ? 'Update' : 'Add' }}</button>
+  </form>
+</div>

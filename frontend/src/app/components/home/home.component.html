@@ -1,0 +1,15 @@
+<div class="card form-box">
+  <h2>Welcome to ShopEasy 🛒</h2>
+  <p>Browse products, add them to your cart and manage your store, all in one place.</p>
+  @if (!us.isLoggedIn()) {
+    <p>
+      <a routerLink="/login">Login</a> or
+      <a routerLink="/register">Register</a> to get started.
+    </p>
+  } @else {
+    <p>
+      Hi, {{ us.currentUser?.name }}!
+      <a [routerLink]="us.getRole() === 'ADMIN' ? '/admin' : '/user'">Go to your dashboard</a>
+    </p>
+  }
+</div>
